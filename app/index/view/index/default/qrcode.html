@@ -1,0 +1,58 @@
+<html>
+<body>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimum-scale=1.0, maximum-scale=1.0">
+  <meta content="email=no" name="format-detection">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-style" content="black">
+  <meta name="format-detection" content="telephone=no">
+</head>
+{if condition="$type eq 'wechat'"}
+<style type="text/css">
+  *{margin:0;padding:0}body{background:#f2f2f2}.banner{width:100%;display:block}.pay-content{padding:15% 7.8125%;text-align:center;background:#54bc6e}.pay-tips{padding-top:9.375%;color:#fff;font-size:18px}
+</style>
+<img class="banner" src="/static/uploads/img/wechat_pay.jpeg">
+<div class="pay-content">
+  <img src="/index/index/createQrcode?text={$url|raw}">
+  <div class="pay-tips">长按识别二维码，向 "{$name}" 付款</div>
+</div>
+{elseif condition="$type eq 'qq'"}
+<style type="text/css">
+  *{margin:0;padding:0}body{background:#f2f2f2}.banner{width:100%;display:block}.pay-content{padding:15% 7.8125%;text-align:center;background:#54b4ef}.pay-tips{padding-top:9.375%;color:#fff;font-size:18px}
+</style>
+<img class="banner" src="/static/uploads/img/qq_pay.jpg">
+<div class="pay-content">
+  {php}$qq_url = urlencode($url);{/php}
+  <img src="/index/index/createQrcode?text={$qq_url|raw}">
+  <div class="pay-tips">长按识别二维码，向 "{$name}" 付款</div>
+</div>
+{else /}
+<style type="text/css">
+  *{margin:0;padding:0}body{background:#f2f2f2}.pay-wrap{padding:8% 6%}.pay-title{text-align:center;font-size:20px;font-weight:600;color:#333;margin-bottom:24px}.pay-row{display:flex;justify-content:space-around;margin-bottom:28px}.pay-item{text-align:center;width:30%}.pay-item img{width:100%;border:1px solid #eee;border-radius:8px}.pay-item .pay-tips{padding-top:8px;color:#666;font-size:14px}
+</style>
+<div class="pay-wrap">
+  <div class="pay-title">向 "{$name}" 付款（请选择支付方式）</div>
+  {notempty name="wechat_url"}
+  <div class="pay-row">
+    <div class="pay-item">
+      <img src="/index/index/createQrcode?text={$wechat_url|raw}">
+      <div class="pay-tips">微信支付</div>
+    </div>
+  {/notempty}
+  {notempty name="alipay_url"}
+    <div class="pay-item">
+      <img src="/index/index/createQrcode?text={$alipay_url|raw}">
+      <div class="pay-tips">支付宝</div>
+    </div>
+  {/notempty}
+  {notempty name="qq_url"}
+    <div class="pay-item">
+      <img src="/index/index/createQrcode?text={$qq_url|raw}">
+      <div class="pay-tips">QQ 钱包</div>
+    </div>
+  </div>
+  {/notempty}
+</div>
+{/if}
+</body>
+</html>

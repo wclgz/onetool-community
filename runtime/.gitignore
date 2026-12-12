@@ -1,0 +1,5 @@
+# 运行时生成内容不纳入版本管理
+/index/temp/*
+/cache/*
+/session/*
+!.gitkeep

@@ -1,0 +1,5 @@
+# 仅忽略上传运行时临时文件，静态源码/插件/图片必须纳入 Git
+uploads/temp/*
+!uploads/temp/.gitkeep
+uploads/img/*
+!uploads/img/.gitkeep

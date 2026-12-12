@@ -1,0 +1,24 @@
+Licensing notice for the OneTool repository
+===========================================
+
+This repository is NOT licensed as a whole under the MIT License, or under
+any other single open-source license.
+
+It contains three categories of material with different rights status:
+
+1. Modifications and new code authored by this repository's contributors
+   after decompilation -- licensed under the MIT License; see LICENSE-MIT.
+
+2. Code obtained by decompiling the original closed-source commercial
+   project -- NOT an official open-source release by the original author.
+   The original project's intellectual property belongs to its rights
+   holder, its original license terms could not be confirmed, and this
+   repository grants no rights to this material.
+
+3. Third-party code and assets (frameworks, libraries, UI templates,
+   fonts and images) -- all rights remain with their respective owners
+   under their original license terms. Commercial templates and assets
+   require a valid license held by the deployer.
+
+See NOTICE.md for the full statement. Use, modification, redistribution
+and commercial use are at your own risk and responsibility.

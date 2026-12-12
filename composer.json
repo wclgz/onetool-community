@@ -1,0 +1,27 @@
+{
+  "name": "wclgz/onetool-community",
+  "description": "Self-hosted multi-platform task and membership management system",
+  "type": "project",
+  "license": "proprietary",
+  "require": {
+    "php": ">=8.0 <8.4",
+    "ext-curl": "*",
+    "ext-gd": "*",
+    "ext-json": "*",
+    "ext-mbstring": "*",
+    "ext-openssl": "*",
+    "ext-pdo": "*",
+    "ext-zip": "*",
+    "topthink/framework": "6.0.12",
+    "topthink/think-captcha": "^3.0",
+    "topthink/think-multi-app": "^1.0",
+    "topthink/think-view": "^1.0",
+    "guzzlehttp/guzzle": "^7.4",
+    "ext-dom": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "app\\": "app/"
+    }
+  }
+}
